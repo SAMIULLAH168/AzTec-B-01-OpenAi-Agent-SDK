@@ -29,8 +29,10 @@ def lookup_demo_product(product_name: str) -> str:
     Arguments: product_name.
     Returns: Price and stock from the mock catalog."""
     product = PRODUCTS.get(product_name.strip().casefold())
+    
     if not product:
         return "Product not found in demo catalog."
+    
     return f"{product_name}: PKR {product['price']}, stock {product['stock']}."
 
 agent = Agent(

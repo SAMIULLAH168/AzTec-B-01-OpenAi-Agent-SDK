@@ -26,7 +26,7 @@ class LearnerContext:
     language: str
     topic: str
 
-def dynamic_instructions(ctx: RunContextWrapper[LearnerContext], agent: Agent[LearnerContext]) -> str:
+def dynamic_instructions(ctx: RunContextWrapper[LearnerContext]) -> str:
     """Build instructions using local application context.
     The returned text becomes instructions visible to the model."""
     learner = ctx.context
@@ -40,6 +40,7 @@ agent = Agent[LearnerContext](
     instructions=dynamic_instructions,
     model=MODEL,
 )
+
 context = LearnerContext("Zara", "simple Urdu", "Python functions")
 question = input("Ask your tutor: ")
 result = Runner.run_sync(agent, question, context=context)

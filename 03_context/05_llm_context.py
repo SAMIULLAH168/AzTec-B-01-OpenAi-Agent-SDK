@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from openai import AsyncOpenAI
-from agents import Agent, Runner, OpenAIChatCompletionsModel, function_tool
+from agents import Agent, Runner, OpenAIChatCompletionsModel
 
 load_dotenv()
 api_key = os.getenv("GEMINI_API_KEY")
@@ -12,6 +12,7 @@ client = AsyncOpenAI(
     api_key=api_key,
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
 )
+
 MODEL = OpenAIChatCompletionsModel(
     model="gemini-3.5-flash-lite",
     openai_client=client,

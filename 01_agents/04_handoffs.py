@@ -40,6 +40,7 @@ booking_agent = Agent(
     model=OpenAIChatCompletionsModel(model="gemini-2.0-flash", openai_client=client),
     tools=[book_flight],
 )
+
 refund_agent = Agent(
     name="Refund agent",
     instructions="You are a refund agent.",
@@ -56,13 +57,11 @@ triage_agent = Agent(
     ),
     model=OpenAIChatCompletionsModel(model="gemini-2.0-flash", openai_client=client),
     handoffs=[booking_agent, refund_agent],
+    tools=[]
 )
 
 query = input("Enter the query: ")
 
-result = Runner.run_sync(
-    triage_agent,
-    query,
-)
+result = Runner.run_sync(triage_agent , query)
 
 print(result.final_output)
