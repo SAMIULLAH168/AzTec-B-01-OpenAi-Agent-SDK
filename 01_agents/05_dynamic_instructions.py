@@ -1,6 +1,6 @@
 import asyncio
 from openai import AsyncOpenAI
-from agents import Agent, OpenAIChatCompletionsModel, Runner, function_tool, RunContextWrapper
+from agents import Agent, OpenAIChatCompletionsModel, Runner, RunContextWrapper
 import os
 from dataclasses import dataclass
 from dotenv import load_dotenv
@@ -17,9 +17,7 @@ client = AsyncOpenAI(
 class UserContext:
   name: str
 
-def dynamic_instructions(
-    context: RunContextWrapper[UserContext], agent: Agent[UserContext]
-) -> str:
+def dynamic_instructions(context: RunContextWrapper[UserContext], agent: Agent[UserContext]) -> str:
     return f"The user's name is {context.context.name}. Help them with their questions."
 
 agent = Agent[UserContext](
@@ -31,10 +29,6 @@ agent = Agent[UserContext](
 
 query = input("Enter the query: ")
 
-result = Runner.run_sync(
-    agent,
-    query,
-    context=UserContext(name="Muhammad Zain Attiq")
-)
+result = Runner.run_sync(agent,query,context=UserContext(name="Muhammad Zain Attiq"))
 
 print(result.final_output)
