@@ -5,6 +5,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 gemini_api_key = os.getenv('GEMINI_API_KEY')
+if not gemini_api_key:
+    raise ValueError("api is missing, give a valid api key here")
 
 client = AsyncOpenAI(
     api_key=gemini_api_key,
